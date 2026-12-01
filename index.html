@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>KOL观点日报</title>
+<meta name="description" content="每日汇总美股、加密与大宗商品大V观点"/>
+<style>
+:root {
+  --bg: #0f1115;
+  --paper: #171a21;
+  --text: #e8eaed;
+  --muted: #9aa0a6;
+  --border: #2a2f3a;
+  --red: #c62828;
+  --green: #2e7d32;
+  --orange: #ed6c02;
+  --card: #1c212b;
+  --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 8px 24px rgba(0,0,0,.25);
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f5f7;
+    --paper: #ffffff;
+    --text: #1a1d23;
+    --muted: #5f6368;
+    --border: #e3e6eb;
+    --card: #ffffff;
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.04);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+a { color: inherit; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+header.site {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline;
+  justify-content: space-between; margin-bottom: 28px;
+}
+header.site h1 { font-size: 1.35rem; margin: 0; font-weight: 700; letter-spacing: .01em; }
+header.site p { margin: 0; color: var(--muted); font-size: .92rem; }
+.nav a { color: var(--muted); text-decoration: none; margin-left: 14px; font-size: .9rem; }
+.nav a:hover { color: var(--text); }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 18px 18px 16px; box-shadow: var(--shadow);
+}
+.grid { display: grid; gap: 14px; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+@media (max-width: 900px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .grid-4 { grid-template-columns: 1fr; }
+}
+h2 { font-size: 1.05rem; margin: 28px 0 12px; }
+h3 { font-size: .95rem; margin: 0 0 10px; }
+.muted { color: var(--muted); font-size: .88rem; }
+.chip {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; line-height: 20px; letter-spacing: .02em;
+}
+.chip-多 { background: var(--red); color: #fff; }
+.chip-空 { background: var(--green); color: #fff; }
+.chip-中性, .chip-波动 { background: var(--orange); color: #fff; }
+.chip-off { background: var(--orange); color: #fff; }
+.chip-on { background: var(--red); color: #fff; }
+.list { margin: 8px 0 0; padding-left: 1.1rem; }
+.list li { margin: 4px 0; }
+.levels { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.levels td { padding: 6px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.levels td:first-child { color: var(--muted); width: 42%; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.links a {
+  display: inline-block; padding: 6px 10px; border-radius: 10px;
+  border: 1px solid var(--border); text-decoration: none; font-size: .82rem; color: var(--muted);
+}
+.links a:hover { color: var(--text); border-color: var(--muted); }
+.hero { display: grid; grid-template-columns: 1.4fr .9fr; gap: 14px; }
+@media (max-width: 800px) { .hero { grid-template-columns: 1fr; } }
+.gauge { width: 100%; max-width: 320px; }
+.proscons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 700px) { .proscons { grid-template-columns: 1fr; } }
+.pro, .con { border-radius: 16px; border: 1px solid var(--border); padding: 14px 16px; background: var(--card); }
+.pro h3 { color: var(--red); }
+.con h3 { color: var(--green); }
+.bars { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.bar-row { display: grid; grid-template-columns: 88px 1fr 48px; gap: 8px; align-items: center; font-size: .85rem; }
+.bar-track { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--red); border-radius: 999px; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+.seg button {
+  border: 1px solid var(--border); background: transparent; color: var(--muted);
+  border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: .85rem;
+}
+.seg button.active, .seg button:hover { color: var(--text); border-color: var(--muted); }
+.kol { border-top: 1px solid var(--border); padding: 10px 0; }
+.kol .cat { color: var(--muted); font-size: .78rem; margin-bottom: 2px; }
+.kol .name { font-weight: 650; }
+.kol .point { color: var(--muted); font-size: .9rem; margin-top: 2px; }
+.report-item {
+  display: block; text-decoration: none; padding: 16px 18px; margin-bottom: 12px;
+  border-radius: 16px; border: 1px solid var(--border); background: var(--card);
+  box-shadow: var(--shadow);
+}
+.report-item:hover { border-color: var(--muted); }
+.report-item .top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.report-item h2 { margin: 0; font-size: 1.05rem; }
+.footer { margin-top: 36px; color: var(--muted); font-size: .8rem; }
+.callout {
+  border-left: 3px solid var(--orange); padding: 10px 12px; margin: 10px 0;
+  background: color-mix(in srgb, var(--orange) 8%, transparent); border-radius: 0 10px 10px 0;
+}
+.quote {
+  margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+  color: var(--muted); font-size: .9rem; font-style: italic;
+}
+.quote cite { display: block; margin-top: 8px; font-style: normal; font-size: .8rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <div>
+      <h1>KOL观点日报</h1>
+      <p>公开站 · 红=多 · 绿=空 · 无追踪</p>
+    </div>
+  </header>
+  
+        <a class="report-item" href="reports/2026-12-02.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-12-02（含大宗商品）</h2>
+            <span class="chip chip-波动">美股周二继续反弹、波动率压缩，但油价因伊朗局势大涨，高收益信用压力仍高</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">本窗口覆盖北京时间12月1日07:30至12月2日07:38（美国周二交易日）。美股延续反弹：Kobeissi称标普500自11月19日以来首次站上7,400、较近期低点约+7.5%，纳指100收涨+1.7%、自11月25日低点已涨超过+10%（均为帖文声称）。盘中催化是黄仁勋国会听证与白宫称应认真对待特朗普对英伟达入股的表态，Kobeissi称英伟达当日一度扩大至近+5%；Anthropic（$ANT）被写成涨上112美元、自11月25日低点约+51%，距前高不到3%。同一窗口里，Kobeissi称美国原油价格因以色列接近对伊朗发动新一轮打击的报道大涨近+5%至86美元/桶，随后特朗普称美方已不再寻求与伊朗达成任何形式的协议，油价当日涨约+5%，伊以冲突被写成进入第276天。黄金则随美元和加息定价摇摆：Kitco称现货黄金在11月30日晚回落至约3,625.80美元后，12月1日早盘一度重新站上3,650美元，美国上午约10:18报3,614.30美元（-0.32%），白银约43.38美元（+1.23%），均为帖文声称。窗口结束前，Kobeissi、Javier Blas、Pomp与Burry等称沃伦·巴菲特去世，享年96岁；该消息出现在美国现金收盘之后，帖文没有把它写成当日盘中催化剂。CoinGecko北京时间07:38:52报比特币约59,615美元（24小时-0.14%）、以太坊约1,663.49美元（-0.20%）、Solana约72.62美元（-0.13%）。</p>
+        </a>
+        <a class="report-item" href="reports/2026-12-01.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-12-01（含大宗商品）</h2>
+            <span class="chip chip-波动">美股周一收涨、短期波动率回落，但反弹停在50%回撤附近，12月加息与霍尔木兹冲突仍是近端风险</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">本窗口覆盖北京时间11月30日07:30至12月1日07:40（美国周一交易日）。美股延续反弹：Kobeissi称纳斯达克综合指数收涨+1.5%、自11月20日低点已涨约+9%，当日美股市值增加超过4,000亿美元（帖文声称）；盘中还称纳指100期货一度扩大至+1%、近一周近+8%。催化包括《华尔街日报》所称特斯拉与SpaceX接近全股票合并（Kobeissi称TSLA涨超+6%）、以及Semafor所称英伟达考虑更换董事会。Ackman明确看多2026年年末，称12月9日美联储将加息25个基点，但Warsh不会鹰派，因为油价回落和金融条件收紧会减轻通胀压力，资金会在“放行”后买入。结构上并不轻松：Warren Pies称反弹正好停在50%回撤下方，历史上收紧周期里见底更难；zerohedge称12月加息概率重新回到100%以上，而unusual_whales转述摩根士丹利Mike Wilson则认为加息不会像市场定价的那么多，并称“牛市下一腿正在开始”。加密明显落后于科技股。CoinGecko北京时间07:38报比特币约59,621美元（24小时-0.24%）、以太坊约1,665.47美元（+1.10%）、Solana约72.48美元（+2.22%）。现货ETF继续流出（吴说转述SoSoValue：比特币上周净流出16.43亿美元、连续第五周，以太坊净流出2.87亿美元、连续第九周）。原油上，HFI称伊朗向霍尔木兹发射了开战以来最多的导弹、美国展开防御打击；Javier Blas同时给出EIA上修的美国9月石油总产量创纪录22.162百万桶/日（帖文声称）。贵金属则是亚洲盘冲高后回落：Kitco称现货黄金一度站上3,700美元，美国早盘回落至3,634.50美元，白银跌1.31%至43.050美元（均为帖文声称）。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-30.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-30（含大宗商品）</h2>
+            <span class="chip chip-波动">周末期货偏暖，但本周数据、黄仁勋听证与12月议息当前，高波动或延续至FOMC</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">本窗口覆盖北京时间11月29日07:30至11月30日07:44（美国周日晚、美股仍休市）。周末加密相对安静：Phyrex称比特币本周大致稳定，但担心科技股走弱传导，并认为12月加息“已经非常确定”，最大风险是加息50个基点或点阵图更鹰，短期底部至少要等到议息会议一周以后。对周期方向更乐观的是CoinDesk转述Coinbase首席执行官Brian Armstrong：本轮四年周期底部或已出现，并预期2027年价格趋势向上。CoinGecko北京时间07:44报比特币约59,867美元（24小时+0.88%）、以太坊约1,651.48美元（+0.29%）、Solana约71.17美元（+0.81%）。股指方面，Kobeissi称周日美股期货上涨、科技股继续受到逢低买盘推动（标普+0.4%、纳指100+0.6%、道指+0.3%，黄金+1.5%、白银+2.0%，均为帖文声称），并称标普有望把近6日涨幅扩大至约+6.0%；但SpotGamma提醒上周由英伟达带动的反弹只是避免了进一步溃败，标普已实现波动率处于一年高位，高波动或延续至FOMC。本周日程密集（Kobeissi帖文声称）：周二ISM制造业与JOLTS、黄仁勋国会闭门问询；周三ADP；周四ISM非制造业与黄仁勋在参议院银行委员会公开作证；周五11月非农。原油上，OPEC+周日维持现有产量目标、将下一次产量决策推迟至2027年6月；Javier Blas称未来六个月约束主要来自伊朗对霍尔木兹海峡的袭击，同时卫星显示拉斯塔努拉与朱阿马装船重启；HFI则称中国以外库存下降、水上过剩已消失、布伦特报94美元（帖文声称），并判断美国页岩油已在2026年见顶。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-29.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-29（含大宗商品）</h2>
+            <span class="chip chip-波动">周五股指大涨之后，周末主线转向AI信用、银行倒闭与加密恐慌</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">本窗口覆盖美国黑色星期五收盘之后的周末（北京时间11月28日07:30至11月29日07:45）。SYU转述周五缩短交易日收盘：道指50,774.94点（+1.18%）、标普500报7,297.49点（+1.60%）、纳斯达克综指24,129.50点（+2.31%），并称全周道指约+5.5%、标普约+5.6%、纳指约+6.7%（均为帖文声称）。但周六讨论迅速转向结构风险：unusual_whales转述美联储金融稳定报告，称美国最大银行对科技、数据中心及相关融资工具的敞口接近1万亿美元，且亚马逊、Alphabet、Broadcom、Meta、微软、英伟达和甲骨文未开始的租赁承诺超过1万亿美元、担保及其他承诺超过2万亿美元；Kobeissi称全球AI相关债务年内发行已达创纪录的5,990亿美元，软件杠杆贷款收益率约13%；zerohedge则把AI信用与LTCM作类比，并称股指大涨后AI CDS重新定价。加密端明显risk-off：WatcherGuru称比特币恐惧贪婪指数跌至10（极度恐惧），特朗普家族World Liberty Financial的WLFI一度暴跌超50%、稳定币USD1脱锚；lookonchain称USD1短暂跌至0.94美元；吴说/Phyrex转述11月27日比特币现货ETF净流出3.89亿美元（连续8日）、以太坊现货ETF净流出6,927万美元（连续10日），Phyrex并称美国比特币现货ETF持仓降至1,202,693枚、已低于7月1日比特币跌破6万美元时的水平。Peter Schiff称比特币和以太坊再次走弱，周末可能继续承压，并报告United Fidelity Bank成为今年第七家倒闭银行、也是2024年4月以来最大，FDIC救助成本18.3亿美元。贵金属方面，Kitco称金价重新站上3,600美元，但每周调查仅以6:5:4微弱偏多，零售投票中看跌占43%。原油本窗口没有新的结算价帖文；staunovo给出截至11月24日当周资金经理布伦特期货与期权净多头减少3,722手至129,913手。CoinGecko北京时间07:44报比特币约59,345美元（24小时-0.76%）、以太坊约1,646.84美元（-0.74%）、Solana约70.62美元（-1.18%）。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-28.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-28（含大宗商品）</h2>
+            <span class="chip chip-波动">黑五缩短交易日股指与贵金属大涨，但流动性偏薄，AI信用与油价风险仍在</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">美国黑色星期五为感恩节后的缩短交易日。Kobeissi称纳指100期货早盘一度上涨2.5%，标普500期货升至7300上方、为11月19日以来首次，并称较上周五低点反弹6%、标普与道指进一步离开回调区间；收盘时称标普500上涨1.6%，收于11月18日以来最高，当日市值增加约1万亿美元。WatcherGuru亦称开盘前两小时美股市值增加1万亿美元。但盘中出现明显内部分化：Kobeissi称彭博报道英伟达Blackwell芯片出现在与Alice Huang相关的中国场地后，NVDA由涨转跌；其还称11月以来苹果已跑赢英伟达30.2个百分点（NVDA同期-27.0%，AAPL+3.2%并接近历史高位）。贵金属同步直线拉升：zerohedge称金银“刚走直线”，Kobeissi先后称金价升破3600美元、银价涨超5%，随后金涨超4%、银涨超10%；Ole Hansen给出盘中约金3673美元、银44.30美元，并提醒当日流动性偏薄、涨跌可能被放大，可持续性要等下周一完整交易日验证。原油方面，Ole称布伦特站上97美元、有望录得五周来首次周线上涨，staunovo稍后给出结算价布伦特95.44美元/桶、WTI 83.08美元/桶（均为帖文声称）。比特币早盘有WatcherGuru所称“重返62000美元”，随后出现zerohedge所称“instanuke”及WatcherGuru所称约2.5亿美元多头清算；CoinGecko北京时间07:44报比特币约59788美元（24小时-1.01%）、以太坊约1658.94美元（-1.54%）、Solana约71.44美元（+0.68%）。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-27.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-27（含大宗商品）</h2>
+            <span class="chip chip-波动">感恩节现货休市期股指期货延续修复，但信用利差创新高、加息预期仍紧</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">美国感恩节当日现货美股休市。Kobeissi称标普500期货当日一度升至+0.8%、进一步离开回调区间，纳指100期货接近+1%；unusual_whales称周三收盘后，标普与纳指100永续分别上涨0.57%和0.48%，AI基建股居前。同一窗口信用并未跟上：zerohedge称超大规模云厂商CDS收于纪录高位，英伟达CDS再创纪录，甲骨文CDS升10个基点至371、五年违约概率约28%，CRWV CDS升至纪录1,450个基点；德意志银行股权团队看到标普9,000与2027年再加息三次，其信用团队则建议买入看跌期权。美元方面，Kobeissi称美元指数过去9个月上涨7.0%，为2022年11月以来最强的9个月滚动表现。加密侧，WatcherGuru称比特币重返61,000美元；CoinGecko北京时间07:46报比特币约60,426美元（24h +0.24%）、以太坊约1,685.15美元（-0.32%）、Solana约70.98美元（+0.89%）。现货ETF继续流出：lookonchain给出11月26日更新的比特币ETF单日净流出5,802枚（约-3.5266亿美元）、近7日-41,312枚（约-25.1亿美元）。商品方面，staunovo给出布伦特结算96.57美元/桶；Phyrex称WTI再次突破91美元；Ole称黄金在3,427美元低点遇强力回拒后走出锤头形态。近端是黑五短交易、11月27日Deribit约70亿美元比特币期权到期，以及美东周五结束后FOMC静默期若无鸽派表态可能带来的周末波动（Hayes）。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-26.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-26（含大宗商品）</h2>
+            <span class="chip chip-波动">PCE超预期叠加新关税触发盘中暴跌，尾盘道指翻红但科技仍深调</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">10月PCE超预期叠加新一轮关税提案，美股科技盘中再度暴跌，随后尾盘出现剧烈修复：Kobeissi称10月PCE升至3.8%（2023年4月以来次高）、核心PCE升至3.3%（高于预期的3.2%），特朗普政府对14个主要贸易伙伴提出新关税，其中包括中国20%（或升至40%）、越南最高35%、印度和台湾最高25%；纳指100跌幅一度扩大至逾4.5%，zerohedge称纳指2026年转跌、纳指100自高点下跌20%进入技术性熊市轨道，WatcherGuru称标普跌破7,000、纳指跌破22,800、黄金跌破3,470、比特币跌破58,000。尾盘Kobeissi称道指抹去约1,100点跌幅收涨，Anthropic翻回83美元发行价上方；SpotGamma称标普击穿7,000 Put Wall至约6,975后两度守住。加密盘中深度下探后部分收回：Kobeissi称比特币跌破57,500、以太坊接近1,600，另有约5亿美元杠杆仓位在过去24小时被清算；CoinDesk称比特币触及57,300美元（2024年9月以来最低，较约126,000美元历史高点约-54%），并给出单日约24亿美元杠杆清算、加密总市值约2万亿美元（两年低位）的口径。CoinGecko北京时间07:47报比特币约60,296美元（24h +0.90%）、以太坊约1,691.12美元（+0.84%）、Solana约70.37美元（+0.91%）。商品方面，staunovo给出WTI结算83.68美元/桶、布伦特94.61美元/桶；WatcherGuru称黄金盘中跌破3,470后又跌破3,440、白银跌破40美元，Kitco称金价一度接近3,500并见到约3,496，尾盘随美股反弹收回早盘跌幅（除CoinGecko现价外均为帖文声称）。近端是感恩节短周与黑五，以及12月FOMC；黄仁勋定于12月1日接受众议院闭门问询（Phyrex）。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-25.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-25（含大宗商品）</h2>
+            <span class="chip chip-波动">黄仁勋反弹次日科技回吐，关税与信用利差再成压制</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">黄仁勋周一复职带来的历史级反弹，在周二被明显回吐：zerohedge转述Goldman称近70%的标普500成分股当日收涨，但纳指收跌约200个基点、半导体跌8%；Kobeissi称特朗普拟对中、欧及另外14个经济体加征关税的报道一度令纳指100期货跌幅扩大至2.5%，Anthropic跌破83美元发行价，AMD日内跌超12%并跌破400美元。加密同步走弱，Kobeissi称比特币跌破60,000、24小时杠杆清算约8.50亿美元；CoinGecko北京时间07:45报比特币约59,757美元（24h -2.26%）、以太坊约1,677.25美元（-1.61%）、Solana约69.76美元（-2.72%）。商品方面，staunovo给出WTI结算82.05美元/桶、布伦特91.40美元/桶；Kitco称现货黄金尾盘约3,552.50美元、白银约40.790美元，周一反弹失败（除CoinGecko现价外均为帖文声称）。近端关注今日（周三）核心PCE、感恩节短周，以及SpotGamma所称至12月9日FOMC前的负伽马窗口。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-24.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-24（含大宗商品）</h2>
+            <span class="chip chip-波动">黄仁勋回归引爆历史级反弹，趋势是否反转仍有分歧</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">黄仁勋被立即恢复英伟达CEO、总裁及董事职务后，美股出现历史级反弹：Kobeissi称标普500收涨4.7%、为2025年4月以来最佳交易日，美股市值增加超过3万亿美元；英伟达收涨31.6%、市值增加9550亿美元，称是史上最大单日个股市值增量（盘中一度称涨逾35%、市值增量触及1万亿美元，纳指期货因上涨约7%触发熔断）。加密先随风险偏好上冲后回落：WatcherGuru称比特币一度冲上63,000并在10分钟内有约2.5亿美元空头被清算，CoinDesk称高见约63,800，Phyrex称阶段性见到64,500后明显回撤。CoinGecko北京时间07:41比特币约61,283美元（24h +0.09%）、以太坊约1,709美元（-0.76%）、Solana约71.88美元（+1.82%）。利率与商品分叉：cfsq143称CME显示12月加息25个基点概率约94.4%；zerohedge称美元走强、原油下跌；staunovo给出结算价WTI 80.17美元/桶、布伦特89.37美元/桶；Schiff称黄金早盘回升近90美元重上3,600、白银涨逾1.25美元重上42（除CoinGecko现价外均为帖文声称）。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-23.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-23（含大宗商品）</h2>
+            <span class="chip chip-波动">超卖反弹初现，趋势反转尚未确认</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">美股期货在纳指经历2020年以来最差一周后重新开盘出现反弹：Kobeissi称标普500+1.4%、纳指100+2.2%、道指+0.9%，标普期货重回7000上方；同期WTI原油+1.5%、黄金+2.0%（均为帖文声称）。WatcherGuru称上周五约2.7万亿美元市值被抹去后，美股期货开盘翻绿。加密同步走强，WatcherGuru称比特币重新站上61,000、以太坊重新站上1,715；CoinGecko北京时间07:41比特币约61,262美元（24h +1.86%）、以太坊约1,723美元（+2.47%）、Solana约70.58美元（+0.46%）。利率与贵金属仍偏紧：Kobeissi称10年期美债收益率已连续27个交易日运行在5%上方、上周大涨29个基点至约5.10%；黄金自9月初约-21.6%，为1981年以来最差三个月滚动跌幅，白银同期约-38.7%。Ackman警告联储若在12月9日继续为2%通胀目标加息，可能把美国和全球推向衰退。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-22.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-22（含大宗商品）</h2>
+            <span class="chip chip-波动">周末加密闪崩后收回6万，美股周一开盘与英伟达治理仍是核心风险</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">周末加密先闪崩再快速收回：Kobeissi与WatcherGuru称比特币一度跌破57,000后跌破56,000、以太坊跌破1,550，60分钟内约6.5亿美元杠杆仓位被清算，24小时清算约27亿美元（Kobeissi称是史上第11大清算）。随后价格明显反弹，WatcherGuru报出“60,000 Bitcoin”，Schiff称已完全收复前夜跌幅；CoinGecko北京时间07:43比特币约60,151美元（24h +2.09%）、以太坊约1,681美元（+3.73%）、Solana约70.28美元（+1.60%）。美股仍在周末休市：Kobeissi称纳指100当周跌10.4%，为过去2,133个交易周中仅11次见到的3.27倍标准差下跌，标普500收于50日均线下方4.1个标准差（2015年8月以来最宽）；英伟达自高点约-45%，调查缠身，董事会被写成只剩48小时应对周一开盘。黄金被Kitco写成逼近3,500美元，超卖反弹与中期仍偏空的分歧同时出现。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-21.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-21（含大宗商品）</h2>
+            <span class="chip chip-波动">标普七连阴进入修正+SEC调查英伟达，BTC失守6万，黄金与科技同步承压</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">美股以明确的风险出清收周：Kobeissi称标普500收跌3.7%、本周市值蒸发约6万亿美元，为2020年疫情以来首次七连阴，标普与道指自高点回撤进入修正（−10%）；纳指综合指数转负于2026年，抹去此前约+19%的年内涨幅。盘中标普一度跌破7,000（4月15日以来首次），纳指100当日约−4.3%，催化剂是路透称SEC对英伟达启动潜在会计问题调查，以及特朗普宣称将对赴海外建数据中心的美国公司征收“巨额税”。CoinGecko北京时间07:41 BTC约58,931美元（24h −4.54%）、ETH约1,621（−7.27%）、SOL约69.18（−5.19%）；多路账号称BTC跌破60,000、盘中见到59,000下方。黄金被写成“为筹措美元而卖”，避险属性本窗口失效。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-20.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-20（含大宗商品）</h2>
+            <span class="chip chip-波动">Anthropic上市分流+古尔斯比未排除50bp，科技、贵金属与加密同步承压</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">美股先扬后抑：盘前纳指期货一度涨超2%，Anthropic（$ANT）以83美元定价并高开后科技股回吐。Kobeissi称标普500连跌第6日、自10月6日高点市值蒸发超6万亿美元，纳指100自纪录高点回撤15%，盘中标普跌破7200（5月5日以来首次）。CoinDesk称ANT开盘111.50、最高115.10、收97.17美元（较发行价+17.1%，较开盘−12.9%）。芝加哥联储主席、2026年票委古尔斯比表示未排除12月加息50个基点（Phyrex），Bitwux称沃勒再次强调12月应加50bp而非25bp，并把12/9 FOMC称作今年最大单点风险。黄金在约3,700美元附近挣扎、周三已跌破3,800（Kitco），Schiff称金价跌破3,680、银价跌破44.50（2025年9月以来未见）；Brent收91.98、WTI收83.21美元/桶（staunovo）。CoinGecko北京时间07:43 BTC约61,733美元（24h −1.9%）、ETH约1,748（−1.5%）、SOL约72.96（−0.8%）；WatcherGuru称比特币跌破62,000。除CoinGecko现价外，其余数字均为帖文声称。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-19.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-19（含大宗商品）</h2>
+            <span class="chip chip-波动">鹰派纪要+沃勒放风50bp加息，风险资产与贵金属同步承压</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">美联储11/18公布的会议纪要偏鹰：Kobeissi/zerohedge称几乎全体官员认为“进一步行动”合适，少数认为12月加息可能超过25个基点，Kobeissi总结“12月加息路径已经铺好”；沃勒称若不为1月加息做铺垫、12月就应加50个基点，并称通胀“走错方向、正在扩散”（zerohedge），Phyrex把当日回落主因归于这段发言。美元走强、20年期美债收益率触及5.459%（zerohedge）。黄金跌破3,750美元/盎司、白银跌破45美元，美元创2025年4月以来新高（Kobeissi）；WatcherGuru称黄金跌破3,745、金银合计市值蒸发约8,000亿美元。美油被Kobeissi写成跌破82美元/桶（8月27日以来首次），汽油单日跌幅称18年最大；staunovo称Brent收91.95、WTI收83.26美元/桶，交易者对波斯湾紧张和油轮遇袭“耸肩”，转向供给过剩（Ole/zerohedge）。NVDA财报超预期的盘后反弹被回吐：Kobeissi称股价转跌、较10月6日高点−36%；SpotGamma称期权定价最大约7.2%波动、盘前仅+3%，“定价的是缓解而非信念”；Moody’s将展望由正面下调至稳定（zerohedge）。Anthropic IPO定价83美元，Kobeissi称融资加私募超过940亿美元、为史上最大IPO，WatcherGuru转述彭博估值为1.5万亿美元，11/19开盘。CoinGecko北京时间07:47 BTC约62,982美元（24h −3.0%）、ETH约1,777（−2.5%）、SOL约73.65（−1.7%）。lookonchain称BTC现货ETF 1日净流出4,216枚（约−2.69亿美元）、7日−14,277枚（约−9.12亿美元）。除CoinGecko现价外，其余数字均为帖文声称。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-18.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-18（含大宗商品）</h2>
+            <span class="chip chip-波动">盘中Risk-Off、盘后因NVDA超预期转向谨慎偏多（董事会明确不让黄仁勋回归＋SEC调查仍在）</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">黄仁勋辞职后首份NVDA财报全面超预期：Kobeissi/吴说称Q3营收1,158亿美元（同比+103%）、调整后EPS 2.68美元、数据中心营收1,076亿美元、Q4指引1,300亿美元并新增1,500亿美元回购，FY2028收入增速指引由70%上调至75%（暗示年收入约7,280亿美元）；Kobeissi称纳指100期货盘后一度+1.3%，WatcherGuru称股价盘后涨逾5%。但电话会上董事会主席表示不打算让黄仁勋回归、拒答相关提问（UW/Kobeissi），且财报前WSJ称SEC已就信息披露是否误导投资者立案。美股盘中仍是避险日：Kobeissi称标普−1.6%、纳指100−2.0%、道指一度跌超1,000点，WTI+1.0%、黄金+0.9%。10月零售销售略超预期（headline 0.2%/预期0.1%，control 0.6%/预期0.3%，zerohedge）。CoinGecko北京时间07:36 BTC约64,854美元（24h −0.2%）、ETH约1,821（+0.1%）、SOL约75.00（+5.3%）。Kitco称黄金在零售销售后跌至约3,848美元、靠近一年低点；staunovo称Brent收93.14、WTI收86.01美元/桶。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-17.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-17（含大宗商品）</h2>
+            <span class="chip chip-波动">Risk-Off（NVDA董事会拒绝黄仁勋回归＋加息预期升温＋VIX期限结构高于11/5崩盘水平＋NVDA财报夜）</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">周一（11/16）美股再遭重击：CNBC报道NVDA董事会不考虑让黄仁勋回归，Kobeissi称纳指100盘中跌至−2.3%、NVDA较10月6日高点跌34%，WatcherGuru称美股单日蒸发1.4万亿美元；SpotGamma称VIX期限结构已高于11/5崩盘时水平，zerohedge称标普一天走完整周隐含波动。高盛交易台称客户对AI的情绪是‘很久以来最负面’，Burry加倍纳指100看跌期权、重开SMH看跌期权（UW）。利率端偏鹰：克利夫兰联储Hammack支持‘小步、持续加息’，欧元跌至19个月低点（staunovo），Kitco称加息押注升温压制金银。CoinGecko 北京时间07:45 BTC约64,805美元（24h −0.8%）、ETH约1,815（−1.1%）、SOL约70.99（−2.2%），加密在美股大跌中相对抗跌，但ETF仍在流出（lookonchain：BTC 7日−10亿美元）。大宗：Brent反弹到96.6（Ole Hansen），Javier称海湾原油外运较10月少约200万桶/日，HFI看升水走高；但高盛看2027年过剩，柴油跌破6美元。黄金/白银继续下跌，Kitco称黄金下方到3,200–3,500美元前缺乏支撑，cfsq143称现货白银跌破47。最大变量：今晚21:30（北京时间）10月零售销售，以及周二美东盘后（北京时间周三清晨）NVDA财报。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-16.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-16（含大宗商品）</h2>
+            <span class="chip chip-波动">偏Risk-Off（加密反弹未反转＋联储偏鹰＋霍尔木兹‘关闭’＋事件周）</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">周末（11/15）加密市场先跌后弹：WatcherGuru称BTC一度跌破63,000，cfsq143称最低打到61,956，随后收回65,000（WatcherGuru称1.3亿美元空单爆仓）；CoinGecko 北京时间07:45 BTC约65,297美元（24h +2.7%）、ETH约1,835.54（+5.0%）、SOL约72.62（+4.6%）。多数大V认为这是踩踏清算而非长线抛售（Phyrex称长期持有者仍在增持），但cfsq143强调‘只是反弹不是反转’。周日美股期货因FT报道黄仁勋考虑回归NVDA而上涨（Kobeissi：标普+0.3%、纳指100+0.7%、WTI −0.5%）；但财长贝森特要求NVDA‘大幅改组’并找外部CEO，美方调查芯片违规销往中国，Burry质疑NVDA收入口径调整。本周事件密集：周一沃什讲话、周二10月零售销售和NVDA财报、周三FOMC纪要，以及Anthropic IPO（拟募资904亿美元）。大宗：zerohedge称伊朗革命卫队宣布霍尔木兹‘关闭’、伊朗再袭巴林，staunovo称霍尔木兹以东又有油轮触雷起火、乌克兰称已瘫痪俄罗斯55%以上炼能；但zerohedge转述高盛称原油27美元战争溢价已消失。黄金方面，Kobeissi称中国央行10月增持26吨（2023年8月以来最多），cfsq143和SYU77996则认为短线破位、不宜追多。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-15.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-15（含大宗商品）</h2>
+            <span class="chip chip-波动">Risk-Off（加密周末踩踏＋加息预期＋地缘风险）</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">周六（11/14）美股休市，加密市场出现周末踩踏：BTC先后跌破67,000、66,000、65,000（WatcherGuru/Kobeissi），Phyrex称Binance一度跌到63,944；CoinGecko 北京时间07:33 BTC约63,604美元（24h −6.7%）、ETH约1,742.93（−9.4%）、SOL约69.15（−11.2%）。WatcherGuru称24小时加密总市值蒸发2,300亿美元，Kobeissi称24小时爆仓超过20亿美元、BTC三天跌了约11,000美元。美股方面焦点仍是NVDA：要求黄仁勋复职的请愿签名超过10万（马斯克领衔），两名合计持股超20亿美元的投资者呼吁董事会让他回来。白宫确认特朗普、习近平、普京下周在中国举行三方会晤（UW/zerohedge/Javier）。大宗：伊朗称霍尔木兹又有油轮触雷起火（staunovo），HFI称原油‘可能已经见底’，但Javier称伊拉克10月产量升至7年高点约460万桶/日；黄金周线大跌、跌破3,900，Kitco多位评论作者看3,800甚至3,500；欧洲极地涡旋扰动带来寒潮（JKemp/Burggraben），对天然气偏多。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-14.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-14（含大宗商品）</h2>
+            <span class="chip chip-波动">Risk-Off（PPI偏热＋加息预期升温＋加密续跌）</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">周五（11/13）市场继续偏防守：10月PPI同比6.5%，为2022年11月以来最高（Kobeissi），环比0.3%略低于预期（吴说），但古尔斯比、戴利都表示可能还要加息，staunovo转述称12月加息已基本定价、1月可能再加；CoinDesk称加息概率约88%。Ole：DXY升至18个月高点，本周2年期升34bp至4.85%、10年期升26bp至5.12%。NVDA本周跌13%，是2025年4月以来最差的一周（zerohedge）；董事会据报接触Arm CEO Rene Haas（FT），马斯克表示支持请黄仁勋回归。BTC跌破70,000后一度跌到68,000以下（CoinGecko 北京时间07:33约68,114，24h −4.5%），BTC ETF连续6日净流出。美国FAA周五下午因通信故障全国停飞（UW/WatcherGuru）。大宗：Brent结算95.84（staunovo），IRGC称两艘油轮在霍尔木兹触雷；欧洲天然气库存处于同期创纪录的低位、价格大涨（JKemp）；黄金从13个月低点反弹、测试3,900（Kitco）；铜跌到4个月低点（Ole）。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-13.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-13（含大宗商品）</h2>
+            <span class="chip chip-波动">Risk-Off（黄仁勋辞职＋美元/短端利率走强）</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">黄仁勋周四（11/12）宣布辞去英伟达总裁、CEO及董事职务，CFO Colette Kress出任临时CEO；NVDA盘前跌10%至156美元，盘中最低148.80（贴近SpotGamma标出的150看跌墙），随后从低点反弹约9%，标普一度收复全部跌幅（Kobeissi/SpotGamma）；收盘后路透又曝出第二名员工关系、DOJ同时介入调查（UW/WatcherGuru）。宏观偏鹰：10月核心CPI三个月年化3.75%，为2024年4月以来最高（Kobeissi），哈马克和戴利都表态支持继续加息，2年期较上周升35bp、美元走强（Ole/zerohedge）。BTC失守72,000（CoinGecko 北京时间07:38约71,255，24h −3.5%），ETF已连续5日净流出。黄金跌破4,000、现货一度跌到3,864（Kitco）；原油整体仍受供给恢复压制（Javier：到岸油价较9月中高点跌35%–40%），但特朗普召回万斯、伊朗港口城市遇袭，带来跳空风险。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-12.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-12（含大宗商品）</h2>
+            <span class="chip chip-波动">Risk-Off（NVDA关键人风险爆发＋联储加息定价）</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">美股周三白天大幅反弹（Kobeissi：纳指100涨超3%、较6天前低点+9%，标普重回7,600上方；CoreWeave涨超16%），但收盘后NYT曝黄仁勋第二段婚外情、WSJ称英伟达董事会准备罢免他，NVDA盘后跌4%–10%（WatcherGuru/Kobeissi），预测市场的离任概率升到约69%–85%（zerohedge/Kobeissi）。利率端仍偏鹰：BofA警告12月或加息50bp，WarrenPies称至少还要再加2次、2年期将升破5%。BTC在73,000上方横盘（CoinGecko 北京时间07:39约73,817，24h +0.2%），ETF仍在净流出，稳定币供应下降142亿美元。原油：沙特10月产量恢复到战前水平（10.56mb/d），Brent结算92.76、WTI 86.53（staunovo）；金价守住4,000美元附近，钯金反弹6.4%，LME铝出现几十年来最严重的逼仓。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-11.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-11（含大宗商品）</h2>
+            <span class="chip chip-波动">Risk-Off（热CPI＋鹰派联储＋NVDA续跌）</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">10月CPI超预期（环比+0.4%、核心+0.3%，均高于预期），美10年期收益率重回5%上方，Kobeissi称市场对12月加息25bp定价约84%、50bp约11%；沃勒称可考虑50bp，洛根称至少还要加两次。NVDA再跌6–7%、年内涨幅全部抹去，市值被微软反超；BTC跌破73,000（CoinGecko 北京时间07:36约73,608，24h −2.0%）。油价先跌后反弹（WTI结算86.04、Brent 91.49，staunovo），霍尔木兹油轮接连起火、美伊“分歧仍大”；金银因加息预期回落。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-10.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-10（含大宗商品）</h2>
+            <span class="chip chip-波动">Risk-On 修复（CPI前仍负gamma，谨慎）</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">周一“黄仁勋冲击”被市场消化：NVDA开盘跌约6.5%，但Kobeissi称纳指100收涨超3%、标普+2.1%、VIX单日跌超20%，WatcherGuru称美股单日增加约2万亿美元市值。油价因美伊外交进展大跌（Kobeissi：WTI −3.5%、Brent −4%；staunovo：Brent结算92.57），JKemp称原油空头已掌控期货盘面。黄金反弹而BTC仍在75,000附近疲弱（CoinGecko 北京时间08:01约75,277美元），ETF继续净流出。今晚CPI落地时SPX仍处负gamma（SpotGamma），0DTE宜轻仓。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-09.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-09（含大宗商品）</h2>
+            <span class="chip chip-波动">Risk-Off / 防守（期指盘初企稳）</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">周末两大冲击：英伟达CEO黄仁勋承认与涉嫌中国间谍者有婚外关系、董事会启动调查；Kobeissi称周日开盘纳指期货先跌超1%、7分钟内收复。加密周末再遭约10亿美元清算（WatcherGuru称BTC跌破7.4万），CoinGecko 08:07(北京时间)报BTC约74,465美元。原油地缘溢价再起：HFI称周末约7艘油轮遇袭、Javier称利雅得阿美大楼遇袭，但Javier也指11月初中东（除伊朗）装船未降；Ole称对冲基金在全部25个商品期货上净卖出、净多头砍33%。本周CPI(周二)/OPEC月报(周三)/PPI(周五)，维持防守。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-08.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-08（含大宗商品）</h2>
+            <span class="chip chip-波动">Risk-Off / 防守</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">美股科技/AI抛售后余波仍在：SpotGamma称周四标普约−4.36%，Kobeissi称CBOE认沽成交创纪录约1123万张；Burry质疑华尔街“一天就喊底”。原油同时出现战争溢价回吐（zerohedge称对冲基金减持Brent约66亿美元）与霍尔木兹/阿曼湾封锁摩擦。黄金叙事仍偏多，Tavi称白银较200日均线低约30%。今日周日、美股周五已收盘，短线维持防守。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-07.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-07（含大宗商品）</h2>
+            <span class="chip chip-波动">Risk-Off / 防守</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">美股科技/AI抛售后余波未消；非农大超预期抬升加息赔率；油价高波动、在途原油创新高；黄金偏多但受非农压制。短线维持防守。</p>
+        </a>
+        <a class="report-item" href="reports/2026-11-06.html">
+          <div class="top">
+            <h2>KOL观点日报 2026-11-06（含大宗商品）</h2>
+            <span class="chip chip-波动">Risk-Off / 防守</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0">美股科技/AI急跌外溢加密；油价高波动；黄金偏强。短线宜降杠杆。</p>
+        </a>
+  <footer class="footer"><p>由 /workspace/kol_daily 每日生成并发布到 GitHub Pages。</p></footer>
+</div>
+</body>
+</html>

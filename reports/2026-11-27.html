@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>KOL观点日报 2026-11-27（含大宗商品）</title>
+<meta name="description" content="美国感恩节当日现货美股休市。Kobeissi称标普500期货当日一度升至+0.8%、进一步离开回调区间，纳指100期货接近+1%；unusual_whales称周三收盘后，标普与纳指100永续分别上涨0.57%和0.48%，AI基建股居前。同一窗口信用并未跟上：zerohedge称超大规模云厂商CDS收于纪录高位，英伟达CDS再创纪录，甲骨文CDS升10个基点至371、五年违约概率约28%，CRWV CDS升至纪录1,450个基点；德意志银行股权团队看到标普9,000与2027年再加息三次，其信用团队则建议买入看跌期权。美元方面，Kobeissi称美元指数过去9个月上涨7.0%，为2022年11月以来最强的9个月滚动表现。加密侧，WatcherGuru称比特币重返61,000美元；CoinGecko北京时间07:46报比特币约60,426美元（24h +0.24%）、以太坊约1,685.15美元（-0.32%）、Solana约70.98美元（+0.89%）。现货ETF继续流出：lookonchain给出11月26日更新的比特币ETF单日净流出5,802枚（约-3.5266亿美元）、近7日-41,312枚（约-25.1亿美元）。商品方面，staunovo给出布伦特结算96.57美元/桶；Phyrex称WTI再次突破91美元；Ole称黄金在3,427美元低点遇强力回拒后走出锤头形态。近端是黑五短交易、11月27日Deribit约70亿美元比特币期权到期，以及美东周五结束后FOMC静默期若无鸽派表态可能带来的周末波动（Hayes）。"/>
+<style>
+:root {
+  --bg: #0f1115;
+  --paper: #171a21;
+  --text: #e8eaed;
+  --muted: #9aa0a6;
+  --border: #2a2f3a;
+  --red: #c62828;
+  --green: #2e7d32;
+  --orange: #ed6c02;
+  --card: #1c212b;
+  --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 8px 24px rgba(0,0,0,.25);
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f5f7;
+    --paper: #ffffff;
+    --text: #1a1d23;
+    --muted: #5f6368;
+    --border: #e3e6eb;
+    --card: #ffffff;
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.04);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+a { color: inherit; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+header.site {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline;
+  justify-content: space-between; margin-bottom: 28px;
+}
+header.site h1 { font-size: 1.35rem; margin: 0; font-weight: 700; letter-spacing: .01em; }
+header.site p { margin: 0; color: var(--muted); font-size: .92rem; }
+.nav a { color: var(--muted); text-decoration: none; margin-left: 14px; font-size: .9rem; }
+.nav a:hover { color: var(--text); }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 18px 18px 16px; box-shadow: var(--shadow);
+}
+.grid { display: grid; gap: 14px; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+@media (max-width: 900px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .grid-4 { grid-template-columns: 1fr; }
+}
+h2 { font-size: 1.05rem; margin: 28px 0 12px; }
+h3 { font-size: .95rem; margin: 0 0 10px; }
+.muted { color: var(--muted); font-size: .88rem; }
+.chip {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; line-height: 20px; letter-spacing: .02em;
+}
+.chip-多 { background: var(--red); color: #fff; }
+.chip-空 { background: var(--green); color: #fff; }
+.chip-中性, .chip-波动 { background: var(--orange); color: #fff; }
+.chip-off { background: var(--orange); color: #fff; }
+.chip-on { background: var(--red); color: #fff; }
+.list { margin: 8px 0 0; padding-left: 1.1rem; }
+.list li { margin: 4px 0; }
+.levels { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.levels td { padding: 6px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.levels td:first-child { color: var(--muted); width: 42%; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.links a {
+  display: inline-block; padding: 6px 10px; border-radius: 10px;
+  border: 1px solid var(--border); text-decoration: none; font-size: .82rem; color: var(--muted);
+}
+.links a:hover { color: var(--text); border-color: var(--muted); }
+.hero { display: grid; grid-template-columns: 1.4fr .9fr; gap: 14px; }
+@media (max-width: 800px) { .hero { grid-template-columns: 1fr; } }
+.gauge { width: 100%; max-width: 320px; }
+.proscons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 700px) { .proscons { grid-template-columns: 1fr; } }
+.pro, .con { border-radius: 16px; border: 1px solid var(--border); padding: 14px 16px; background: var(--card); }
+.pro h3 { color: var(--red); }
+.con h3 { color: var(--green); }
+.bars { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.bar-row { display: grid; grid-template-columns: 88px 1fr 48px; gap: 8px; align-items: center; font-size: .85rem; }
+.bar-track { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--red); border-radius: 999px; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+.seg button {
+  border: 1px solid var(--border); background: transparent; color: var(--muted);
+  border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: .85rem;
+}
+.seg button.active, .seg button:hover { color: var(--text); border-color: var(--muted); }
+.kol { border-top: 1px solid var(--border); padding: 10px 0; }
+.kol .cat { color: var(--muted); font-size: .78rem; margin-bottom: 2px; }
+.kol .name { font-weight: 650; }
+.kol .point { color: var(--muted); font-size: .9rem; margin-top: 2px; }
+.report-item {
+  display: block; text-decoration: none; padding: 16px 18px; margin-bottom: 12px;
+  border-radius: 16px; border: 1px solid var(--border); background: var(--card);
+  box-shadow: var(--shadow);
+}
+.report-item:hover { border-color: var(--muted); }
+.report-item .top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.report-item h2 { margin: 0; font-size: 1.05rem; }
+.footer { margin-top: 36px; color: var(--muted); font-size: .8rem; }
+.callout {
+  border-left: 3px solid var(--orange); padding: 10px 12px; margin: 10px 0;
+  background: color-mix(in srgb, var(--orange) 8%, transparent); border-radius: 0 10px 10px 0;
+}
+.quote {
+  margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+  color: var(--muted); font-size: .9rem; font-style: italic;
+}
+.quote cite { display: block; margin-top: 8px; font-style: normal; font-size: .8rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <div>
+      <h1>KOL观点日报 2026-11-27（含大宗商品）</h1>
+      <p>图例：<span class="chip chip-多">多</span> <span class="chip chip-空">空</span> <span class="chip chip-波动">波动/中性</span>（A股惯例：红多绿空）</p>
+    </div>
+    <nav class="nav">
+      <a href="../index.html">全部日报</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>核心结论</h2>
+    <div class="hero">
+      <div class="card">
+        <div style="margin-bottom:8px"><span class="chip chip-波动">感恩节现货休市期股指期货延续修复，但信用利差创新高、加息预期仍紧</span></div>
+        <p style="margin:0 0 8px;font-size:1.05rem;font-weight:600">美国感恩节当日现货美股休市。Kobeissi称标普500期货当日一度升至+0.8%、进一步离开回调区间，纳指100期货接近+1%；unusual_whales称周三收盘后，标普与纳指100永续分别上涨0.57%和0.48%，AI基建股居前。同一窗口信用并未跟上：zerohedge称超大规模云厂商CDS收于纪录高位，英伟达CDS再创纪录，甲骨文CDS升10个基点至371、五年违约概率约28%，CRWV CDS升至纪录1,450个基点；德意志银行股权团队看到标普9,000与2027年再加息三次，其信用团队则建议买入看跌期权。美元方面，Kobeissi称美元指数过去9个月上涨7.0%，为2022年11月以来最强的9个月滚动表现。加密侧，WatcherGuru称比特币重返61,000美元；CoinGecko北京时间07:46报比特币约60,426美元（24h +0.24%）、以太坊约1,685.15美元（-0.32%）、Solana约70.98美元（+0.89%）。现货ETF继续流出：lookonchain给出11月26日更新的比特币ETF单日净流出5,802枚（约-3.5266亿美元）、近7日-41,312枚（约-25.1亿美元）。商品方面，staunovo给出布伦特结算96.57美元/桶；Phyrex称WTI再次突破91美元；Ole称黄金在3,427美元低点遇强力回拒后走出锤头形态。近端是黑五短交易、11月27日Deribit约70亿美元比特币期权到期，以及美东周五结束后FOMC静默期若无鸽派表态可能带来的周末波动（Hayes）。</p>
+        <div class="callout">共42个账号，抓取2026-11-25 23:30 UTC之后的帖子（北京时间11/26 07:30至11/27 07:46，fetched_at约2026-11-26T23:46Z），37个账号有帖，共504帖、0错误。staunovo因分页上限截断在100条。主线是美国感恩节现货休市背景下，股指期货/永续延续周三修复，同时信用利差创出新高、加息预期仍在，比特币在6万美元附近震荡但ETF继续流出，布伦特结算上移至96.57美元/桶。</div>
+        <p class="muted">样本：37/42 账号有帖，约 504 条。静默：CathieDWood、huahuayjy、0xSunNFT、LukeGromen、WarrenPies</p>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+        
+<svg class="gauge" viewBox="0 0 280 120" aria-hidden="true">
+  <path d="M20 100 A120 120 0 0 1 260 100" fill="none" stroke="currentColor" opacity=".15" stroke-width="16" stroke-linecap="round"/>
+  <path d="M20 100 A120 120 0 0 1 100 28" fill="none" stroke="#c62828" stroke-width="16" stroke-linecap="round" opacity=".85"/>
+  <path d="M100 28 A120 120 0 0 1 180 28" fill="none" stroke="#ed6c02" stroke-width="16" stroke-linecap="round" opacity=".9"/>
+  <path d="M180 28 A120 120 0 0 1 260 100" fill="none" stroke="#2e7d32" stroke-width="16" stroke-linecap="round" opacity=".85"/>
+  <line x1="140" y1="100" x2="210" y2="42" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="140" cy="100" r="6" fill="currentColor"/>
+  <text x="28" y="118" fill="currentColor" opacity=".55" font-size="11">风险偏好</text>
+  <text x="200" y="118" fill="currentColor" opacity=".55" font-size="11">防守</text>
+  <text x="105" y="78" fill="currentColor" font-size="13" font-weight="600">Risk-Off</text>
+</svg>
+        <p class="muted" style="margin:8px 0 0">风险偏好仪表</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>资产情绪板</h2>
+    <div class="grid grid-4">
+        <div class="card">
+          <h3>美股/科技/AI <span class="chip chip-波动">波动</span></h3>
+          <p class="muted" style="margin:0">感恩节现货市场休市，能读到的是期货/永续修复，而不是官方收盘。Kobeissi称标普500期货升至+0.8%、进一步离开回调区间，纳指100期货接近+1%；unusual_whales称周三收盘后标普与纳指100永续分别+0.57%和+0.48%，AI基建股居前；zerohedge标题写“期货延续感恩节反转、纳指避开熊市”。另一侧信用明显更紧：zerohedge称超大规模云厂商CDS收于纪录高位，英伟达CDS再创纪录，甲骨文CDS至371（五年违约概率约28%），CRWV CDS至1,450个基点；其还转述高盛Prime称基本面多空TMT基金当月仍跌约7.6%。Kobeissi称纳指100过去5个交易日平均日内波幅3.8%，为2025年4月以来最高、2022年熊市以来次高；SOXL本周已吸金约19亿美元（周一单日约17亿）。Fed金融稳定报告警告AI“循环融资”（unusual_whales）。本窗口没有被点名的标普/纳指官方收盘点位，不能编造。</p>
+        </div>
+        <div class="card">
+          <h3>利率/美元 <span class="chip chip-多">多</span></h3>
+          <p class="muted" style="margin:0">这里的“多”指美元与加息预期偏强，不是看多美债价格。Kobeissi称美元指数过去9个月上涨7.0%，为2022年11月以来最强的9个月滚动表现，也是2015年10月以来次强。staunovo转述：美国三季度GDP终值上修至4.3%（初值3.4%），使12月加息“仍在讨论范围”；并称偏鹰的美联储即使股市动荡仍准备加息，通胀仍是官员首要关切。欧央行账户显示，除非通胀前景“显著”改善，否则仍需再加息；日本央行鹰派理事呼吁尽早继续加息，市场定价下月行动。Kitco把黄金假期走软部分归因于进一步加息预期。另一侧：特朗普称美国利率太高、归咎于“非常政治化的美联储”，但并未责怪鲍威尔（Phyrex）；Hayes则把“美东周五结束前若无鸽派表态、FOMC静默期开始”写成周末风险资产可能被提前抛售的条件。本窗口没有被点名的美元指数或美债收益率官方收盘价。</p>
+        </div>
+        <div class="card">
+          <h3>BTC <span class="chip chip-波动">波动</span></h3>
+          <p class="muted" style="margin:0">CoinGecko北京时间07:46约60,426美元（24h +0.24%），对应WatcherGuru所称重返61,000之后的回落震荡，而不是单边强势。价格修复与资金流并不一致：lookonchain 11月26日更新称比特币ETF单日净流出5,802枚（约-3.5266亿美元）、近7日-41,312枚（约-25.1亿美元）；吴说援引SoSoValue称11月25日美国比特币与以太坊现货ETF合计流出约5.22亿美元，其中比特币约4.53亿美元、贝莱德IBIT约3.30亿美元；Phyrex给出11月25日比特币ETF净减持约5,743枚、近7个交易日均净减持合计约4.92万枚，并强调与年初跌破60,000时传统资金抢筹不同。Galaxy的Alex Thorn撤回“熊市已在6月结束”的判断，吴说转述其下行情景约48,500或28,200美元；Bitwux/吴说都把6月低点58,525美元写成关键日线收盘位。21Shares（吴说转述）警告或跌至53,250美元。cfsq143称更像超跌后的底部修复、尚未确认日线反转，周线月线仍偏空，观察62,700附近是否有效突破，并称下方仍有约11.8亿美元多头清算；其还给出币安大户账户多空比3.25。Schiff称比特币同比亏损约33%，感恩节话题可能尴尬。</p>
+        </div>
+        <div class="card">
+          <h3>ETH/山寨 <span class="chip chip-空">空</span></h3>
+          <p class="muted" style="margin:0">CoinGecko北京时间07:46以太坊约1,685.15美元（24h -0.32%）、Solana约70.98美元（+0.89%）。流出与抛售仍是主线：Phyrex称11月25日以太坊现货ETF单日净减持约4.32万枚、连续8个交易日净减持，近7日约30.36万枚、11月以来约69.06万枚；lookonchain 11月26日更新为单日-42,920枚（约-7,316万美元）、7日-251,876枚（约-4.2935亿美元）；吴说称11月25日以太坊ETF净流出约6,851万美元。余烬/lookonchain记录2015年ICO巨鲸继续卖出，余烬称其当日共抛售4.5万枚（约7,535万美元）并全部清仓；另一鲸鱼昨日约1,669美元卖出后，又在约1,690美元买回。cfsq143称以太坊在1,700美元附近，自2,806跌至1,503、最大跌幅接近47%，市场对“底部已现”还是“下跌中继”存在分歧。Solana几乎没有被独立点名的新结算价，仅cfsq143在截至11月24日的ETF口径里写到SOL净流入约75万美元。CoinDesk称香港做市商Auros将关闭运营。</p>
+        </div>
+        <div class="card">
+          <h3>原油 <span class="chip chip-波动">波动</span></h3>
+          <p class="muted" style="margin:0">本窗口只有staunovo给出的布伦特结算96.57美元/桶，没有被点名的WTI官方结算，不能编造。Ole早盘称布伦特回到约95美元附近，两日上涨超过5美元，地缘冲突盖过供应过剩担忧。Phyrex称伊朗议会副议长放话“伊朗石油运不出去、整个海湾也别想运出去”，并称WTI再次突破91美元。zerohedge标题写油价因胡塞袭击上涨，并报道胡塞首次袭击沙特吉达红海港口。产品端明显偏弱：Javier称欧洲基准炼油利润已吐回全部战争升幅、降至2月中旬以来最低（低于25美元/桶），主因批发汽油价格崩塌；美国柴油零售价出现20年来最大单日跌幅，但仍较战前高50%以上；美国汽油均价约3.55美元/加仑。Ole转述EIA：美国商业原油库存连续第三周增加110万桶，同期SPR下降290万桶，自3月以来SPR累计提取1.42亿桶。JKemp称截至11月20日当周美国炼厂加工量1,760万桶/日，为该季节纪录。cfsq143复盘的是11月25日结算（布伦特约94.61、WTI约83.68），不要与本窗口的96.57混用。</p>
+        </div>
+        <div class="card">
+          <h3>天然气 <span class="chip chip-中性">中性</span></h3>
+          <p class="muted" style="margin:0">样本偏薄，没有亨利港或TTF结算价，不能编造。BurggrabenH只写“欧洲像二月一样冷”并标注#TTF，没有给出数字。供应侧，staunovo称卡塔尔LNG出口升至美伊开战后最高，正在增加对欧洲和亚洲的供应；澳大利亚参议院通过要求LNG出口商最多留出五分之一供应给国内市场的法案，另有帖称最终投票推迟到2月，两则时间线不要强行统一。Novatek为别洛卡缅卡船厂大规模招人，被写成北极LNG 2建设或重启的迹象。只能记录天气偏冷与卡塔尔出口回升并存，不能写成明确多空。</p>
+        </div>
+        <div class="card">
+          <h3>黄金/白银 <span class="chip chip-波动">波动</span></h3>
+          <p class="muted" style="margin:0">没有Kitco式的精确尾盘报价，只能记录被点名的技术位与定性描述。Ole称黄金在周三强力回拒3,427美元低点后走出锤头，是潜在卖盘衰竭的早期信号；日收盘站上3,590美元将有助于确认看涨反转，并“为通向某目标价的修复铺路”（帖文在“towards USD”处截断，不能编造目标）。他还写到黄金已从1月较200日均线高45%，转为周内低约20%。白银方面，Ole称日收盘站上41.47美元或改善技术情绪。Schiff称黄金股或已在昨日见底：GDX出现外转日（早盘低开跌破周二低点后反转，收在周二高点上方），矿股相对强度或是金价见底的领先指标。TaviCosta称本轮回调中矿股跑赢金属，与2011年后熊市中矿股持续跑输不同。zerohedge称白银约70%的崩跌接近有记录以来最大回撤，投机盘已近乎平仓，UBS认为“已超卖过头”。Kitco称感恩节交易中现货黄金小幅走低、白银大致持稳，进一步加息预期构成压制。本窗口没有被点名的黄金官方收盘价。</p>
+        </div>
+        <div class="card">
+          <h3>工业金属 <span class="chip chip-波动">波动</span></h3>
+          <p class="muted" style="margin:0">staunovo称铜价自11个月低点反弹逾3%，跟随科技股上涨，但对AI热潮及其工业金属需求的可持续性仍有疑虑。zerohedge转述UBS观点：这是熊市反弹，不是基本面转折；另有标题称铜金比对比国债交易者仍关键。供应侧，staunovo称刚果在季度出口大增后缩小与智利的差距，并推销约150亿美元铁路等基建；Trafigura将关闭荷兰锌业务，呼吁欧洲在电价上给予金属行业更多支持。本窗口没有新的LME官方结算价，不能沿用更早的12,000美元/吨等旧点位。</p>
+        </div>
+        <div class="card">
+          <h3>农产品 <span class="chip chip-中性">中性</span></h3>
+          <p class="muted" style="margin:0">几乎没有价格信号。staunovo称智利将结束七十多年来用本地甜菜制糖，因Hartree旗下单位放弃该作物；商品交易商BGN正进入农业，向能源以外扩张。这两条都是产业结构新闻，不是小麦、玉米或大豆的结算价，不能编造农产品收盘。</p>
+        </div>
+        <div class="card">
+          <h3>A股/中概 <span class="chip chip-空">空</span></h3>
+          <p class="muted" style="margin:0">SYU在北京时间11月26日14:30给出盘中口径：指数全线走弱，深成指失守万点；尾盘观察为“中性偏空，结构分化延续”。他同时转述“金字辈”涨停潮，金健米业+10.06%、金新农获机构净买入0.84亿元。本窗口没有被点名的官方收盘点位或成交额，不能编造收盘。外围相关：WatcherGuru称美国两党就永久禁止中国汽车达成协议；Phyrex称议员希望12月推动把对中联网汽车限制写入法律；qinbafrank澄清荷兰是抵制进一步收紧的MATCH法案、并非放松光刻机管制。</p>
+        </div></div>
+  </section>
+
+  <section>
+    <h2>大宗商品</h2>
+    <p class="muted">关键位来自帖文声称，非独立行情源。</p>
+    <div class="grid grid-2">
+        <div class="card">
+          <h3>原油 / 天然气</h3>
+          <table class="levels"><tr><td>布伦特结算(staunovo，帖文声称)</td><td>96.57美元/桶</td></tr><tr><td>布伦特早盘(Ole，帖文声称)</td><td>回到约95美元，两日涨逾5美元</td></tr><tr><td>WTI盘中(Phyrex，帖文声称)</td><td>再次突破91美元（非官方结算）</td></tr><tr><td>欧洲炼油利润(Javier)</td><td>低于25美元/桶，吐回全部战争升幅</td></tr><tr><td>EIA原油库存(Ole转述)</td><td>商业+110万桶（连增第三周），SPR-290万桶；3月以来SPR累计-1.42亿桶</td></tr><tr><td>美国炼厂加工量(JKemp)</td><td>1,760万桶/日（截至11月20日当周，该季节纪录）</td></tr></table>
+          <ul class='list'><li>本窗口唯一被写成结算的是staunovo的布伦特96.57美元/桶。Phyrex的WTI“再次突破91美元”是盘中声称，不是结算价；cfsq143复盘的11月25日布伦特约94.61、WTI约83.68不要与今日结算混用。</li><li>原油偏多的理由是地缘：Ole称两日涨逾5美元、敌对升级盖过过剩担忧；zerohedge写油价因胡塞袭击上涨，并称胡塞首次袭击沙特吉达；Phyrex转述伊朗议会副议长的海湾封锁威胁；另有阿曼哈萨卜以北油轮触雷、贾赞炼厂遇袭、俄罗斯斯拉维扬斯克炼厂遇无人机起火等消息（staunovo）。</li><li>产品端偏弱：Javier称欧洲炼油利润吐回全部战争升幅、低于25美元/桶，主因批发汽油崩塌；美国柴油零售价录得20年最大单日跌幅，但仍较战前高50%以上；美国汽油均价约3.55美元/加仑，2026年感恩节不再是史上最贵（2022年约3.58美元）。staunovo称欧洲柴油期货已自高点下跌近30%。</li><li>库存与炼厂：EIA商业原油连增三周、同时SPR继续投放；JKemp称炼厂仍在以夏季节奏满负荷运行，以重建燃料库存并满足出口。新加坡成品油库存周增94.9万桶至4,087.9万桶（staunovo）。天然气样本薄，只有“欧洲像二月一样冷”（BurggrabenH）与卡塔尔LNG出口升至开战后最高（staunovo），无亨利港结算。</li></ul>
+          <div class="links"><a href="https://x.com/staunovo/status/2126022850049921142" target="_blank" rel="noopener">staunovo：布伦特结算96.57美元/桶</a><a href="https://x.com/JavierBlas/status/2125851860758069441" target="_blank" rel="noopener">Javier：欧洲炼油利润吐回全部战争升幅</a><a href="https://x.com/JavierBlas/status/2125931259780051151" target="_blank" rel="noopener">Javier：美国柴油零售价20年最大单日跌幅</a><a href="https://x.com/Ole_S_Hansen/status/2125845477086101679" target="_blank" rel="noopener">Ole：布伦特回到约95、两日涨逾5美元</a><a href="https://x.com/Ole_S_Hansen/status/2125875912566612411" target="_blank" rel="noopener">Ole：EIA商业原油+110万桶、SPR-290万桶</a><a href="https://x.com/PhyrexNi/status/2126045963257332197" target="_blank" rel="noopener">Phyrex：WTI再次突破91美元</a><a href="https://x.com/JKempEnergy/status/2125909265432907894" target="_blank" rel="noopener">JKemp：炼厂加工量1,760万桶/日</a></div>
+        </div>
+        <div class="card">
+          <h3>贵金属</h3>
+          <table class="levels"><tr><td>黄金锤头低点(Ole，帖文声称)</td><td>回拒3,427美元</td></tr><tr><td>黄金反转确认位(Ole)</td><td>日收盘站上3,590美元</td></tr><tr><td>黄金 vs 200日均线(Ole)</td><td>由1月+45%转为周内约-20%</td></tr><tr><td>白银技术位(Ole)</td><td>日收盘站上41.47美元或改善情绪</td></tr><tr><td>白银回撤(zerohedge/UBS)</td><td>约70%跌幅，接近纪录最大回撤；UBS称已超卖过头</td></tr></table>
+          <ul class='list'><li>Ole给出目前最完整的技术框架：黄金在3,427美元低点遇强力回拒后走出锤头，日收盘站上3,590美元将有助于确认反转；目标价在帖文“towards USD”处截断，不能编造。黄金相对200日均线的摆动与前一日Kobeissi“约-20%”的口径一致。</li><li>矿股被写成领先指标：Schiff称GDX出现外转日、黄金股或已见底；TaviCosta强调本轮回调中矿股跑赢金属，与2011年后熊市不同。</li><li>白银出现极端回撤与逆向信号并存：zerohedge称约70%跌幅接近纪录、投机盘已平，UBS认为“超卖过头”；Ole把41.47美元日收盘写成情绪改善的潜在信号。</li><li>Kitco称感恩节交易中黄金小幅走低、白银大致持稳，进一步加息预期仍构成压制，并发布Felix Zulauf关于金价能否回到前高的访谈，但访谈正文没有被写成具体目标价。本窗口没有精确尾盘报价。</li></ul>
+          <div class="links"><a href="https://x.com/Ole_S_Hansen/status/2125865013013348817" target="_blank" rel="noopener">Ole：黄金锤头，回拒3,427，关注3,590</a><a href="https://x.com/Ole_S_Hansen/status/2125921080371999046" target="_blank" rel="noopener">Ole：黄金较200日均线由+45%转为-20%</a><a href="https://x.com/Ole_S_Hansen/status/2125865016947868043" target="_blank" rel="noopener">Ole：白银日收盘站上41.47或改善情绪</a><a href="https://x.com/PeterSchiff/status/2125964397420204231" target="_blank" rel="noopener">Schiff：黄金股或已见底，GDX外转日</a><a href="https://x.com/TaviCosta/status/2126000404085232056" target="_blank" rel="noopener">TaviCosta：本轮矿股跑赢金属</a><a href="https://x.com/zerohedge/status/2125972960649318866" target="_blank" rel="noopener">zerohedge：白银约70%回撤接近纪录，UBS称超卖</a><a href="https://x.com/KitcoNewsNOW/status/2125957933682847873" target="_blank" rel="noopener">Kitco：假期黄金走低、白银持稳</a></div>
+        </div>
+        <div class="card">
+          <h3>工业金属</h3>
+          <table class="levels"><tr><td>铜价反弹(staunovo，帖文声称)</td><td>自11个月低点反弹逾3%</td></tr><tr><td>UBS定性(zerohedge转述)</td><td>熊市反弹，而非基本面转折</td></tr></table>
+          <ul class='list'><li>铜价随科技股反弹，但解释立即分裂：staunovo写到自11个月低点涨逾3%，同时质疑AI需求的持续性；zerohedge转述UBS称这是熊市反弹，不是基本面转折。</li><li>刚果出口与基建叙事在升温（缩小与智利差距、推销约150亿美元项目），荷兰锌冶炼因电价关闭（Trafigura）。没有新的LME结算价，不能沿用旧的12,000美元/吨点位。</li></ul>
+          <div class="links"><a href="https://x.com/staunovo/status/2125958494855524423" target="_blank" rel="noopener">staunovo：铜自11个月低点反弹逾3%</a><a href="https://x.com/zerohedge/status/2125937729493999779" target="_blank" rel="noopener">zerohedge：UBS称铜反弹不是基本面转折</a><a href="https://x.com/zerohedge/status/2125745210487349297" target="_blank" rel="noopener">zerohedge：铜金比对比国债交易者关键</a></div>
+        </div>
+        <div class="card">
+          <h3>农产品</h3>
+          <table class="levels"></table>
+          <ul class='list'><li>只有产业结构新闻：智利结束本地甜菜制糖；BGN向农业扩张。没有小麦、玉米、大豆或糖的结算价，不能编造点位。</li></ul>
+          <div class="links"><a href="https://x.com/staunovo/status/2126076635569131999" target="_blank" rel="noopener">staunovo：智利结束本地甜菜制糖</a><a href="https://x.com/staunovo/status/2125958634077045199" target="_blank" rel="noopener">staunovo：BGN进入农业</a></div>
+        </div></div>
+  </section>
+
+  <section>
+    <h2>共识与分歧</h2>
+    <div class="proscons">
+      <div class="pro"><h3>较一致</h3><ul class='list'><li>感恩节现货美股休市是没有争议的背景：Kobeissi、unusual_whales和zerohedge都把能交易的价格写成期货或永续上的修复，而不是官方收盘。</li><li>信用与股价分裂被多路账号同时记下：zerohedge连续给出超大规模云厂商、英伟达、甲骨文和CRWV的CDS纪录或走阔，并指出“有人忘了告诉信用市场这次远离熊市线的反弹”。</li><li>加息预期没有被这次反弹推翻：GDP上修至4.3%、staunovo写偏鹰联储仍准备加息，欧央行和日本央行也被写成继续偏鹰；Kitco用同一逻辑解释黄金假期走软。</li><li>比特币可以站上或接近61,000，但现货ETF流出是硬事实：lookonchain、吴说、Phyrex给出的11月25–26日口径都是净减持，Phyrex还强调与年初同样跌破60,000时的抢筹不同。</li><li>原油出现“地缘把原油价格推高、成品油利润和零售价却在回落”的结构：Ole/Phyrex/zerohedge记录价格上涨，Javier记录欧洲裂解吐回战争升幅、美国柴油零售价大跌。</li></ul></div>
+      <div class="con"><h3>明显分歧</h3><ul class='list'><li>周三V反叠加假期期货修复，是趋势转折还是超跌反弹：Kobeissi和zerohedge把股指写成离开回调、避开熊市；cfsq143把比特币反弹写成尚未确认的日线修复，周线月线仍偏空；Hayes警告若周五结束前没有鸽派表态，周末加密可能被提前抛售。SOXL本周约19亿美元流入，显示也有资金在追半导体反弹。</li><li>黄金白银是技术性见底还是加息落地前继续承压：Schiff、TaviCosta和Ole偏矿股领先/锤头衰竭；Kitco仍把假期走软直接归因于加息预期，且没有精确收盘价来确认3,590美元是否已被收复。</li><li>铜价反弹的含义：跟踪科技股的交易性反弹（staunovo）对上UBS“熊市反弹、不是基本面转折”（zerohedge转述）。</li><li>原油涨跌的含义：地缘溢价（胡塞、伊朗威胁、WTI破91）对上产品裂解塌陷和商业原油连增三周。不能把布伦特结算上移直接写成需求改善。</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>投资参考</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>行动清单</h3>
+        <div class="callout">由KOL帖文归纳的短期偏向，是感恩节现货休市期对周三暴跌后修复的延续，而不是新的趋势共识。可用的硬数字是：CoinGecko比特币约60,426美元、以太坊约1,685.15美元、Solana约70.98美元；staunovo给出的布伦特结算96.57美元/桶。股指没有被点名的官方收盘点位，只有期货/永续涨幅（Kobeissi、unusual_whales）和信用利差走阔（zerohedge）这些口径。近端是黑五短交易、11月27日Deribit约70亿美元比特币期权到期，以及美东周五结束、FOMC静默期开始前是否出现鸽派表态（Hayes）。风险在于：把假期永续反弹写成科技已转多、在ETF持续流出时按61,000逻辑追多比特币，或忽略CDS创新高与12月加息仍被定价。</div>
+        <ul class='list'><li>把周三的PCE、关税和尾盘修复当成已经发生的背景，把本窗口（主要是感恩节周四）的新信息写成：现货休市、股指期货/永续继续上涨，同时超大规模云厂商和英伟达等CDS创出新高。不要把永续+0.5%写成官方收盘，也不要在没有收盘价的情况下外推纳指已经离开熊市。</li><li>近端事件：黑五短交易流动性仍然偏薄。SpotGamma指出标普负伽马堆积至7,600，若指数上涨，对冲买入和波动率回落可能放大涨势——这是结构描述，不是已确认突破。SYU记录的看涨期权流（净看涨权利金由约-2,000万转至+5,900万、净看跌权利金至-3.43亿）说的是周三午后反转，不要当成周四现货成交。12月FOMC与持续的加息预期仍是主风险。</li><li>比特币：WatcherGuru给出重返61,000，CoinGecko已回到约60,426。流出（ETF连续多日净减持）比单日反弹更硬。Galaxy撤回底部判断，并把6月低点58,525美元写成关键日线收盘；21Shares提到53,250，cfsq143观察62,700能否有效突破，同时提示下方约11.8亿美元多头清算与大户偏多。Hayes的条件很明确：周五结束前若无鸽派表态，周末可能被砸。不要把假期反弹写成趋势反转。</li><li>黄金白银：记录Ole的3,427美元低点、3,590美元确认位和白银41.47美元，以及Schiff/Tavi对矿股的领先指标，但没有精确收盘价，不能把锤头写成已经确认反转，也不能编造Ole被截断的上行目标。</li><li>原油：以staunovo布伦特结算96.57为准。地缘是右侧支撑，产品裂解和商业库存连增是左侧约束。Phyrex的WTI 91美元是盘中声称；不要把cfsq143复盘的11月25日83.68/94.61当成今日结算。</li><li>天然气样本不足以形成交易建议，只记录欧洲偏冷与卡塔尔出口回升，等待被点名的结算价。</li><li>信用：把英伟达、甲骨文、CRWV和超大规模云厂商CDS写成与AI资本开支交易能否稳定直接相关的信号，不能只看假期永续是否翻红。</li><li>本窗口没有被点名的股指0DTE成交量、占比或VIX收盘价，不能编造。加密近端更具体的是周五Deribit约70亿美元比特币期权及6亿美元以太坊期权到期（约占未平仓四分之一），看跌/看涨比率已升至0.81。</li></ul>
+      </div>
+      <div class="card">
+        <h3>关键位速查（美元·帖文）</h3>
+        <div class="bars">
+        <div class="bar-row">
+          <div>BTC现价(CoinGecko 07:46)</div>
+          <div class="bar-track"><div class="bar-fill" style="width:96%"></div></div>
+          <div>≈60,426（24h +0.24%）</div>
+        </div>
+        <div class="bar-row">
+          <div>ETH现价(CoinGecko 07:46)</div>
+          <div class="bar-track"><div class="bar-fill" style="width:3%"></div></div>
+          <div>≈1,685.15（24h -0.32%）</div>
+        </div>
+        <div class="bar-row">
+          <div>SOL现价(CoinGecko 07:46)</div>
+          <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+          <div>≈70.98（24h +0.89%）</div>
+        </div>
+        <div class="bar-row">
+          <div>BTC重返(WatcherGuru，帖文声称)</div>
+          <div class="bar-track"><div class="bar-fill" style="width:97%"></div></div>
+          <div>重返61,000</div>
+        </div>
+        <div class="bar-row">
+          <div>Galaxy/6月低点</div>
+          <div class="bar-track"><div class="bar-fill" style="width:93%"></div></div>
+          <div>日收盘58,525；下行情景约48,500或28,200</div>
+        </div>
+        <div class="bar-row">
+          <div>cfsq143观察位</div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          <div>观察62,700是否有效突破；下方清算约11.8亿美元</div>
+        </div>
+        <div class="bar-row">
+          <div>21Shares风险位</div>
+          <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+          <div>或跌至53,250</div>
+        </div>
+        <div class="bar-row">
+          <div>黄金锤头低点(Ole，帖文声称)</div>
+          <div class="bar-track"><div class="bar-fill" style="width:5%"></div></div>
+          <div>回拒3,427；确认看3,590日收盘</div>
+        </div>
+        <div class="bar-row">
+          <div>白银技术位(Ole，帖文声称)</div>
+          <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+          <div>日收盘站上41.47或改善情绪</div>
+        </div>
+        <div class="bar-row">
+          <div>布伦特结算(staunovo)</div>
+          <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+          <div>96.57美元/桶</div>
+        </div>
+        <div class="bar-row">
+          <div>WTI盘中(Phyrex，帖文声称)</div>
+          <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+          <div>再次突破91美元，非结算价</div>
+        </div>
+        <div class="bar-row">
+          <div>SPX负伽马(SpotGamma)</div>
+          <div class="bar-track"><div class="bar-fill" style="width:12%"></div></div>
+          <div>负伽马堆积至7,600</div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>期权 / 0DTE / 期货</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>股指期权 · 0DTE</h3>
+        <ul class='list'><li>SpotGamma称标普负伽马沿Equity Hub曲线堆积至7,600：若标普上涨，需要更多买入，波动率回落可能再叠加。这是对冲结构，不是方向指令。本窗口没有被点名的0DTE成交量或VIX收盘价，不能编造。</li><li>SYU记录周三午后反转时的期权流：自约中午12点起看涨期权被买入，净看涨权利金由约-2,000万升至+5,900万；看跌期权被卖出，净看跌权利金降至-3.43亿，被其写成看涨信号；净成交量约在12:50转正。这是对周三盘中结构的回顾，不是周四现货成交。</li><li>吴说（wublockchain12）称Deribit将于周五（11月27日）迎来名义价值约70亿美元的比特币期权及约6亿美元以太坊期权到期，合计约占未平仓合约的四分之一。比特币全期限看跌/看涨未平仓比率由10月底的0.55升至0.81（周五到期合约的具体数字在帖文处截断）。市场情绪被写成由上月看涨转为强烈防御。</li><li>Saylor称，相对市值，MSTR期权未平仓是特斯拉（“美股七姐妹”中的领先者）的4.4倍：MSTR未平仓约占市值61.2%，特斯拉约13.8%。这是持仓结构，不是方向信号。</li><li>Bitwux称若认为比特币底部周期在55,000–60,000美元，则6万美元附近可用双币赢挂单；这是其个人期权结构，不是建议。</li></ul>
+      </div>
+      <div class="card">
+        <h3>商品期货</h3>
+        <ul class='list'><li>股指：Kobeissi称标普500期货升至+0.8%、纳指100期货接近+1%；unusual_whales称周三收盘后标普与纳指100永续分别+0.57%和+0.48%。zerohedge标题写期货延续感恩节反转、纳指避开熊市。现货市场休市，这些都不是官方收盘。</li><li>商品：staunovo给出布伦特结算96.57美元/桶。Ole早盘称布伦特约95美元、两日涨逾5美元。Phyrex称WTI盘中再破91美元。HFI有帖写“Make that $4.66”并配图，但帖文没有标明对应的合约或价差，不能把它写成布伦特裂解或近月价差。BurggrabenH只定性写欧洲像二月一样冷（#TTF），没有结算价。</li><li>加密永续与清算：cfsq143称过去24小时BTC爆仓约2.36亿美元（多头约9,602万、空头约1.4亿），并称下方仍有约11.8亿美元多头清算；币安大户账户多空比3.25、持仓多空比1.84。余烬称交易员AguilaTrades平掉约1,549枚、价值约9,411万美元的比特币多单，获利约182万美元。WatcherGuru称比特币重返61,000；cfsq143晚间称继续收针上到60,300上方并持有多单。</li></ul>
+        <blockquote class='quote'>If there is no Fed dovish rhetoric pivot before the pre-FOMC blackout begins EOD Fri US time, this weekend could get spicy as liquid assets, crypto, get dumped in advance of Monday’s open. To go to heaven, you gotta go to hell. Be safe out there degens.<cite>— Arthur Hayes · FOMC静默期前的周末风险</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>分人观点</h2>
+    <div class="seg" id="seg">
+      <button class="active" data-cat="全部">全部</button>
+      <button data-cat="大宗">大宗</button>
+      <button data-cat="美股">美股</button>
+      <button data-cat="加密">加密</button>
+      <button data-cat="中文">中文</button>
+    </div>
+    <div class="card" id="kols">
+        <div class="kol" data-cat="美股">
+          <div class="cat">美股</div>
+          <div class="name"><a href="https://x.com/unusual_whales/status/2126017577243799643" target="_blank" rel="noopener">unusual_whales</a></div>
+          <div class="point">称感恩节现货休市期间，周三收盘后标普与纳指100永续分别上涨0.57%和0.48%，AI基建股居前。转述Fed金融稳定报告警告AI“循环融资”：大型科技向更小、风险更高的AI公司提供贷款、投资和担保，后者再买其产品。另报Nvidia停止向新马泰印运送AI服务器、华为拟发布新型高带宽内存、两家实际由中资控股的加州公司在购买Nvidia先进芯片，以及荷兰抵制进一步限制ASML对华销售。</div>
+        </div>
+        <div class="kol" data-cat="美股">
+          <div class="cat">美股</div>
+          <div class="name"><a href="https://x.com/zerohedge/status/2125955091731538142" target="_blank" rel="noopener">zerohedge</a></div>
+          <div class="point">标题称期货延续感恩节反转、纳指避开熊市、油价因胡塞袭击上涨。信用侧连续给出超大规模云厂商CDS纪录高位、英伟达CDS再创新高、甲骨文CDS至371（五年违约概率约28%）、CRWV CDS至1,450个基点，并称“有人忘了告诉信用市场这次反弹”。还转述德意志银行看到标普9,000与2027年再加息三次、但其信用团队建议买看跌；白银约70%跌幅接近纪录回撤；UBS称铜反弹不是基本面转折；SAP或再裁员1万人。</div>
+        </div>
+        <div class="kol" data-cat="美股">
+          <div class="cat">美股</div>
+          <div class="name"><a href="https://x.com/BillAckman/status/2126007927437705453" target="_blank" rel="noopener">Bill Ackman</a></div>
+          <div class="point">本窗口主要是感恩节感谢医护人员帮助女儿康复，以及读完关于Leon Black与Apollo的《Money to Burn》，没有新的市场点位。</div>
+        </div>
+        <div class="kol" data-cat="美股">
+          <div class="cat">美股</div>
+          <div class="name"><a href="https://x.com/KobeissiLetter/status/2125935808930582656" target="_blank" rel="noopener">The Kobeissi Letter</a></div>
+          <div class="point">称标普500期货升至+0.8%、纳指100期货接近+1%；纳指100近5日平均日内波幅3.8%，为2025年4月以来最高。美元指数9个月+7.0%，为2022年11月以来最强。还给出10月M2增加1,190亿美元至纪录23.53万亿、同比+5.9%；10月新屋销售环比+14.2%至70.1万套（预期-3.8%）；2026年至今美国公司CDS指数成交已达纪录9.6万亿美元；SOXL本周流入约19亿美元。特朗普感恩节声明要求调查中期选举前“伪造的经济数据”。</div>
+        </div>
+        <div class="kol" data-cat="美股">
+          <div class="cat">美股</div>
+          <div class="name"><a href="https://x.com/RayDalio/status/2125967838188089504" target="_blank" rel="noopener">Ray Dalio</a></div>
+          <div class="point">感恩节感谢有意义的工作和人际关系，没有新的市场观点。</div>
+        </div>
+        <div class="kol" data-cat="美股">
+          <div class="cat">美股</div>
+          <div class="name"><a href="https://x.com/jimcramer/status/2125995195581755410" target="_blank" rel="noopener">Jim Cramer</a></div>
+          <div class="point">两条短帖（“It never ends”“We&#x27;re being put to work quite early”）配图，没有展开可引用的点位或方向。</div>
+        </div>
+        <div class="kol" data-cat="美股">
+          <div class="cat">美股</div>
+          <div class="name"><a href="https://x.com/chamath/status/2126073922382909898" target="_blank" rel="noopener">Chamath Palihapitiya</a></div>
+          <div class="point">一条感恩节感叹帖，没有新的市场观点。</div>
+        </div>
+        <div class="kol" data-cat="美股">
+          <div class="cat">美股</div>
+          <div class="name"><a href="https://x.com/michaeljburry/status/2125986608369549806" target="_blank" rel="noopener">Cassandra Unchained</a></div>
+          <div class="point">发“Fake but hey”并配图，时间上紧挨着特朗普要求调查“伪造经济数据”、GDP由3.4%上修至4.3%的新闻；另有一条读书批注。没有新的持仓或点位说明。</div>
+        </div>
+        <div class="kol" data-cat="美股">
+          <div class="cat">美股</div>
+          <div class="name"><a href="https://x.com/PeterSchiff/status/2125964397420204231" target="_blank" rel="noopener">Peter Schiff</a></div>
+          <div class="point">称黄金股或已见底：GDX周三出现外转日，矿股相对强度或是金价见底的领先指标。另称比特币同比亏损约33%，感恩节不再适合向亲友炫耀账面收益。</div>
+        </div>
+        <div class="kol" data-cat="美股">
+          <div class="cat">美股</div>
+          <div class="name"><a href="https://x.com/spotgamma/status/2125756599700459589" target="_blank" rel="noopener">SpotGamma</a></div>
+          <div class="point">称标普负伽马堆积至7,600：若指数上涨，对冲盘需要更多买入，波动率回落可能再加油。本窗口只有这一条，没有新的Put Wall或VIX数字。</div>
+        </div>
+        <div class="kol" data-cat="加密">
+          <div class="cat">加密</div>
+          <div class="name"><a href="https://x.com/cz_binance/status/2125775937405137135" target="_blank" rel="noopener">CZ</a></div>
+          <div class="point">提醒1Password用户修改全部密码；另有一条“Keep building”。没有新的比特币点位。</div>
+        </div>
+        <div class="kol" data-cat="加密">
+          <div class="cat">加密</div>
+          <div class="name"><a href="https://x.com/VitalikButerin/status/2125826087129358766" target="_blank" rel="noopener">vitalik.eth</a></div>
+          <div class="point">讨论开源芯片设计和一段关于“智慧”的短评，没有新的市场观点。</div>
+        </div>
+        <div class="kol" data-cat="加密">
+          <div class="cat">加密</div>
+          <div class="name"><a href="https://x.com/saylor/status/2125941406128607460" target="_blank" rel="noopener">Michael Saylor</a></div>
+          <div class="point">称相对市值，MSTR期权未平仓是特斯拉的4.4倍（占市值61.2%对13.8%）。另有“Fix the Money, Fix the World”。吴说还转述其关于Strategy最坏情形（连续三年无法融资）的访谈，以及摩根大通称mNAV降至0.88倍纪录低位。</div>
+        </div>
+        <div class="kol" data-cat="加密">
+          <div class="cat">加密</div>
+          <div class="name"><a href="https://x.com/WatcherGuru/status/2125746063600668963" target="_blank" rel="noopener">WatcherGuru</a></div>
+          <div class="point">称比特币重返61,000美元；并快讯瑞士批准在SIX上市首只比特币现货ETF、美国众议院金融服务委员会推进战略比特币储备法案、美国两党就永久禁售中国汽车达成协议、Nvidia要求代工停止向新马泰印发运含其芯片的服务器，以及特朗普要求调查中期选举前“伪造经济数据”（GDP由3.4%上修至4.3%）。</div>
+        </div>
+        <div class="kol" data-cat="加密">
+          <div class="cat">加密</div>
+          <div class="name"><a href="https://x.com/CoinDesk/status/2125908934401708095" target="_blank" rel="noopener">CoinDesk</a></div>
+          <div class="point">称瑞士首只比特币现货ETF以代码BBIT在SIX开始交易；众议院委员会推进战略比特币储备法案（20年持有、不得出售）。还报道香港做市商Auros将关闭、渣打旗下Zodia托管发生信息泄露、沃伦等要求SEC撤回加密发行规则，以及Stellar单日增加约8,040万美元代币化基金份额。</div>
+        </div>
+        <div class="kol" data-cat="加密">
+          <div class="cat">加密</div>
+          <div class="name"><a href="https://x.com/brian_armstrong/status/2125974080776262131" target="_blank" rel="noopener">Brian Armstrong</a></div>
+          <div class="point">感恩节感谢科技与建造者，并谈Coinbase安全做法。没有新的价格观点。</div>
+        </div>
+        <div class="kol" data-cat="加密">
+          <div class="cat">加密</div>
+          <div class="name"><a href="https://x.com/APompliano/status/2125781071094837727" target="_blank" rel="noopener">Anthony Pompliano</a></div>
+          <div class="point">市场相关的一条是：若美国政府要求黄仁勋回归担任Nvidia CEO，那么“也不难想象白宫会要求持有这家美国最大公司的一部分股权”。其余多为感恩节与个人推广。</div>
+        </div>
+        <div class="kol" data-cat="加密">
+          <div class="cat">加密</div>
+          <div class="name"><a href="https://x.com/RaoulGMI/status/2125734814179361219" target="_blank" rel="noopener">Raoul Pal</a></div>
+          <div class="point">称做了一期宏观与市场回顾，并写“我们现在都很穷，但这也将过去”。没有给出新的具体点位。</div>
+        </div>
+        <div class="kol" data-cat="加密">
+          <div class="cat">加密</div>
+          <div class="name"><a href="https://x.com/CryptoHayes/status/2126091873123229963" target="_blank" rel="noopener">Arthur Hayes</a></div>
+          <div class="point">明确写出条件句：若美东周五结束、FOMC静默期开始前没有鸽派表态，这个周末流动性资产和加密可能被提前抛售。另有一句“把纳指砸到零，好等来救助”。吴说还转述其11月17日观点：长期看好DeFi，短期仍会下跌。</div>
+        </div>
+        <div class="kol" data-cat="加密">
+          <div class="cat">加密</div>
+          <div class="name"><a href="https://x.com/lookonchain/status/2125943913869680792" target="_blank" rel="noopener">lookonchain</a></div>
+          <div class="point">11月26日更新：比特币ETF单日净流出5,802枚（约-3.5266亿美元）、7日-41,312枚（约-25.1亿美元）；以太坊ETF单日-42,920枚（约-7,316万美元）、7日-251,876枚（约-4.2935亿美元）。还记录以太坊OG抛售、鲸鱼在约1,669卖出后又在约1,690买回，以及AguilaTrades平掉约1,548.7枚比特币多单。</div>
+        </div>
+        <div class="kol" data-cat="中文">
+          <div class="cat">中文</div>
+          <div class="name"><a href="https://x.com/wolfyxbt/status/2125862031215808957" target="_blank" rel="noopener">杀破狼 WolfyXBT</a></div>
+          <div class="point">关注币安接入TCG卡牌（Renaiss）和Polymarket上线算力价格押注，认为可能带来外部增量。没有新的比特币点位。</div>
+        </div>
+        <div class="kol" data-cat="中文">
+          <div class="cat">中文</div>
+          <div class="name"><a href="https://x.com/WuBlockchain/status/2125755828112412888" target="_blank" rel="noopener">Wu Blockchain</a></div>
+          <div class="point">转述Galaxy撤回熊市已结束的判断，下行情景约48,500或28,200美元；11月25日美国比特币与以太坊现货ETF合计流出约5.22亿美元（比特币约4.53亿，IBIT约3.30亿，以太坊约6,851万）；21Shares警告或跌至53,250美元；Fidelity提交Chainlink现货ETF（代码FLNK）。</div>
+        </div>
+        <div class="kol" data-cat="中文">
+          <div class="cat">中文</div>
+          <div class="name"><a href="https://x.com/PhyrexNi/status/2126060302907449624" target="_blank" rel="noopener">Phyrex</a></div>
+          <div class="point">强调与年初不同：价格再次来到60,000下方，但现货ETF传统资金并未抢筹。给出11月25日比特币ETF净减持约5,743枚、近7日约4.92万枚；以太坊约4.32万枚、连续8日净减持。另称伊朗议会副议长放话封锁海湾、WTI再次突破91美元；并转述特朗普称利率太高、归咎于政治化的美联储。</div>
+        </div>
+        <div class="kol" data-cat="中文">
+          <div class="cat">中文</div>
+          <div class="name"><a href="https://x.com/Bitwux/status/2125840547470516675" target="_blank" rel="noopener">BITWU.ETH</a></div>
+          <div class="point">转述Galaxy撤回底部判断，并把58,525美元写成6月低点相关关键位（帖文随后截断）。若认为底部周期在55,000–60,000美元，则认为6万美元附近可用双币赢挂单。还评论战略比特币储备若立法将提高后续政府推翻的门槛。</div>
+        </div>
+        <div class="kol" data-cat="中文">
+          <div class="cat">中文</div>
+          <div class="name"><a href="https://x.com/wublockchain12/status/2125867957008117947" target="_blank" rel="noopener">吴说区块链</a></div>
+          <div class="point">中文快讯覆盖Galaxy撤回底部判断、Deribit周五约70亿美元比特币期权到期且看跌/看涨比率升至0.81、Hayes长期看多DeFi但短期仍跌，以及Saylor关于Strategy最坏融资情形。与Wu Blockchain为同一信息源的中英文账号。</div>
+        </div>
+        <div class="kol" data-cat="中文">
+          <div class="cat">中文</div>
+          <div class="name"><a href="https://x.com/qinbafrank/status/2125808450190115026" target="_blank" rel="noopener">qinbafrank</a></div>
+          <div class="point">发帖讨论“昨晚美股V回来”的原因，正文在“10月核心PCE升到”处截断，不能补写未出现的因子。另澄清荷兰是抵制进一步收紧光刻机的MATCH法案，并非放松现有管制；并梳理118家非科技美股财报中至少50家已写出AI业务成效，以及FCC批准SpaceX“Starmind”太空数据中心星座。</div>
+        </div>
+        <div class="kol" data-cat="中文">
+          <div class="cat">中文</div>
+          <div class="name"><a href="https://x.com/EmberCN/status/2125858718042804225" target="_blank" rel="noopener">余烬</a></div>
+          <div class="point">记录2015年ICO认购10万枚ETH的巨鲸当日抛售4.5万枚（约7,535万美元）并清仓，总回笼约8,721万美元、获利约2,804倍；另一鲸鱼昨日约1,669美元卖出后又在约1,690美元买回。还称AguilaTrades在约59,378美元追多约1,549枚比特币后平仓，获利约182万美元。</div>
+        </div>
+        <div class="kol" data-cat="大宗">
+          <div class="cat">大宗</div>
+          <div class="name"><a href="https://x.com/JavierBlas/status/2125851860758069441" target="_blank" rel="noopener">Javier Blas</a></div>
+          <div class="point">称欧洲基准炼油利润已吐回全部战争升幅，降至2月中旬以来最低（低于25美元/桶），主因批发汽油崩塌、炼厂为弥补柴油短缺而高负荷运转。美国柴油零售价录得20年最大单日跌幅，但仍较战前高50%以上；美国汽油均价约3.55美元/加仑。还指出英央行和欧央行都在关注裂解价差。</div>
+        </div>
+        <div class="kol" data-cat="大宗">
+          <div class="cat">大宗</div>
+          <div class="name"><a href="https://x.com/TaviCosta/status/2126000404085232056" target="_blank" rel="noopener">Otavio (Tavi) Costa</a></div>
+          <div class="point">对比2011年后熊市中金矿股持续跑输金属，称本轮回调中矿股反而跑赢，认为结构不同。另有一条感恩节问候。</div>
+        </div>
+        <div class="kol" data-cat="大宗">
+          <div class="cat">大宗</div>
+          <div class="name"><a href="https://x.com/BurggrabenH/status/2125904062726193551" target="_blank" rel="noopener">Alexander Stahel</a></div>
+          <div class="point">写“欧洲像二月一样冷”并标注#TTF，没有给出结算价。另评美国要求海外持有Nvidia硬件的公司在向中国企业出租算力前取得商务部许可，称“关上了马来西亚后门”；并批评Kamoa-Kakula的开采顺序与含水层风险。</div>
+        </div>
+        <div class="kol" data-cat="大宗">
+          <div class="cat">大宗</div>
+          <div class="name"><a href="https://x.com/KitcoNewsNOW/status/2125957933682847873" target="_blank" rel="noopener">Kitco NEWS</a></div>
+          <div class="point">称感恩节交易中现货黄金小幅走低、白银大致持稳，进一步加息预期构成压制。另发布Felix Zulauf关于金价大跌后能否回到前高的访谈，正文没有写出具体目标价。</div>
+        </div>
+        <div class="kol" data-cat="大宗">
+          <div class="cat">大宗</div>
+          <div class="name"><a href="https://x.com/HFI_Research/status/2125969973814456574" target="_blank" rel="noopener">HFI Research</a></div>
+          <div class="point">发“Iran is escalating”和“Make that $4.66”并配图，但帖文没有标明$4.66对应的合约或价差，不能把它写成结算或裂解数字。</div>
+        </div>
+        <div class="kol" data-cat="大宗">
+          <div class="cat">大宗</div>
+          <div class="name"><a href="https://x.com/staunovo/status/2126022850049921142" target="_blank" rel="noopener">staunovo</a></div>
+          <div class="point">给出本窗口唯一原油结算：布伦特96.57美元/桶。还称铜自11个月低点反弹逾3%；卡塔尔LNG出口升至开战后最高；欧洲柴油期货自高点下跌近30%；并记录胡塞/贾赞炼厂、油轮触雷、EIA相关库存与澳大利亚LNG预留法案等多条能源物流新闻。因分页上限截断在100条。</div>
+        </div>
+        <div class="kol" data-cat="大宗">
+          <div class="cat">大宗</div>
+          <div class="name"><a href="https://x.com/Ole_S_Hansen/status/2125865013013348817" target="_blank" rel="noopener">Ole S Hansen</a></div>
+          <div class="point">称黄金在3,427美元低点遇强力回拒后走出锤头，日收盘站上3,590美元将有助于确认反转；黄金已从1月较200日均线+45%转为周内约-20%。白银日收盘站上41.47美元或改善技术情绪。原油上，布伦特早盘回到约95美元、两日涨逾5美元；EIA商业原油连增第三周+110万桶，SPR-290万桶，3月以来SPR累计提取1.42亿桶。</div>
+        </div>
+        <div class="kol" data-cat="大宗">
+          <div class="cat">大宗</div>
+          <div class="name"><a href="https://x.com/JKempEnergy/status/2125909265432907894" target="_blank" rel="noopener">John Kemp</a></div>
+          <div class="point">称截至11月20日当周美国炼厂加工原油及其他原料1,760万桶/日，为该季节纪录，并略高于2018和2019年峰值；此后炼厂产能已削减80万桶/日。他形容炼厂仍在以夏季节奏满负荷运转，以重建燃料库存并满足出口。</div>
+        </div>
+        <div class="kol" data-cat="大宗">
+          <div class="cat">大宗</div>
+          <div class="name"><a href="https://x.com/cfsq143/status/2125753034127085951" target="_blank" rel="noopener">cfsq143</a></div>
+          <div class="point">称比特币更像超跌后的底部修复，尚未确认日线反转，周线月线仍偏空，观察62,700是否有效突破；晚间称收针上到60,300上方并继续持有多单。清算上，过去24小时爆仓约2.36亿美元，并称下方仍有约11.8亿美元多头清算；币安大户账户多空比3.25。复盘11月21日在55,126附近的做多思路。另复盘11月25日布伦特约94.61、WTI约83.68，不要当成今日结算。</div>
+        </div>
+        <div class="kol" data-cat="大宗">
+          <div class="cat">大宗</div>
+          <div class="name"><a href="https://x.com/SYU77996/status/2125841401460240509" target="_blank" rel="noopener">SYU77996</a></div>
+          <div class="point">A股盘中（11月26日14:30）称指数全线走弱、深成指失守万点；尾盘判断为中性偏空、结构分化延续，并记下“金字辈”涨停潮（金健米业+10.06%）。另回顾周三午后反转时看涨期权被买入、看跌期权被卖出的权利金变化。没有给出A股官方收盘点位。</div>
+        </div></div>
+  </section>
+
+  <footer class="footer">
+    <p>本报告由公开KOL帖文整理，不是个性化投资建议。大V可能持有相关仓位或有商业利益。除标注CoinGecko（北京时间2026-11-27 07:46抓取，https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&amp;vs_currencies=usd&amp;include_24hr_change=true）的比特币、以太坊、Solana现价外，文中点位、涨跌幅与结算价均为帖文声称，未经独立行情源复核。staunovo因分页上限截断在100条。本窗口无发帖账号：CathieDWood、huahuayjy、0xSunNFT、LukeGromen、WarrenPies。</p>
+    <p>生成自结构化 JSON · 无外部追踪脚本</p>
+  </footer>
+</div>
+<script>
+(function(){
+  const seg = document.getElementById('seg');
+  const kols = document.querySelectorAll('#kols .kol');
+  seg.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    seg.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    kols.forEach(k => {
+      k.style.display = (cat === '全部' || k.dataset.cat === cat) ? '' : 'none';
+    });
+  });
+})();
+</script>
+</body>
+</html>
